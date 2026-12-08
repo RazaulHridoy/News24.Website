@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PhotoCard Studio</title>
+<meta name="description" content="বাংলা নিউজ ফটোকার্ড স্টুডিও — স্ট্যাটিক, GitHub Pages-এ চলে">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234a55e8'/%3E%3Cpath d='M9 22V10h7a4 4 0 010 8h-4' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Serif+Bengali:wght@400;600;700;800&family=Anek+Bangla:wght@400;500;600;700;800&family=Baloo+Da+2:wght@400;500;600;700;800&family=Mukta:wght@400;500;600;700;800&family=Tiro+Bangla&family=Galada&family=Atma:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ───────────── শীর্ষ বার ───────────── -->
+  <header class="top">
+    <div class="brand">
+      <span class="mark">P</span>
+      <div class="brand-t"><b>PhotoCard Studio</b><small id="tplName">বাংলা নিউজ কার্ড</small></div>
+    </div>
+    <div class="top-mid">
+      <button class="ib" id="undo" title="আনডু (Ctrl+Z)" aria-label="আনডু">↶</button>
+      <button class="ib" id="redo" title="রিডু (Ctrl+Shift+Z)" aria-label="রিডু">↷</button>
+    </div>
+    <div class="top-right">
+      <button class="ib" id="btnTheme" title="লাইট / ডার্ক" aria-label="থিম"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 010 16z" fill="currentColor"/></svg></button>
+      <button class="btn ghost" id="btnOpenProject">প্রজেক্ট খুলুন</button>
+      <button class="btn ghost" id="btnSaveProject">প্রজেক্ট সেভ</button>
+      <span class="sep"></span>
+      <select id="expScale" class="sel" aria-label="এক্সপোর্ট সাইজ"><option value="1">১x</option><option value="2">২x (বড়)</option></select>
+      <select id="expFmt" class="sel" aria-label="ফরম্যাট"><option value="png">PNG</option><option value="jpeg">JPG</option></select>
+      <button class="btn" id="btnCopy">কপি</button>
+      <button class="btn primary" id="btnExport">ডাউনলোড</button>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <!-- ───────────── বাম রেল ───────────── -->
+    <nav class="rail" aria-label="প্যানেল">
+      <button class="rb on" data-tab="templates"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span>টেমপ্লেট</span></button>
+      <button class="rb" data-tab="form"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13"/></svg><span>দ্রুত ফর্ম</span></button>
+      <button class="rb" data-tab="add"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>যোগ করুন</span></button>
+      <button class="rb" data-tab="layers"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>লেয়ার</span></button>
+      <button class="rb" data-tab="brand"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7L12 3z"/></svg><span>ব্র্যান্ড</span></button>
+    </nav>
+
+    <!-- ───────────── বাম প্যানেল ───────────── -->
+    <aside class="side">
+      <section class="tab" id="tab-templates">
+        <h3>টেমপ্লেট বেছে নিন</h3>
+        <p class="hint">টেমপ্লেট বদলালেও আপনার ছবি ও শিরোনাম সাথে যাবে।</p>
+        <div class="tpl-grid" id="tplGrid"></div>
+      </section>
+
+      <section class="tab" id="tab-form" hidden>
+        <h3>দ্রুত ফর্ম</h3>
+        <p class="hint">শুধু লিখুন ও ছবি দিন — কার্ড তৈরি। ফাইন-টিউনিং ক্যানভাসে।</p>
+        <div id="formFields"></div>
+        <h4>থিম রং</h4>
+        <div class="vars" id="themeVars"></div>
+        <h4>সব লেখার ফন্ট</h4>
+        <select id="fontAll" class="sel wide"></select>
+      </section>
+
+      <section class="tab" id="tab-add" hidden>
+        <h3>যোগ করুন</h3>
+        <div class="stack">
+          <button class="add" id="addImages"><b>ছবি</b><small>একসাথে একাধিক বাছাই করা যায়</small></button>
+          <button class="add" data-add="heading"><b>শিরোনাম</b><small>বড় বোল্ড লেখা</small></button>
+          <button class="add" data-add="text"><b>সাধারণ লেখা</b><small>ছোট লেখা / ক্যাপশন</small></button>
+        </div>
+        <h4>শেপ</h4>
+        <div class="chips">
+          <button class="chip" data-add="rect">আয়তক্ষেত্র</button>
+          <button class="chip" data-add="round">গোল-কোণা বক্স</button>
+          <button class="chip" data-add="circle">বৃত্ত</button>
+          <button class="chip" data-add="line">রেখা</button>
+          <button class="chip" data-add="dots">ডট প্যাটার্ন</button>
+        </div>
+        <h4>ক্যানভাসের সাইজ</h4>
+        <div class="chips sizes">
+          <button class="chip" data-size="1080,1080">স্কয়ার<br><small>১০৮০×১০৮০</small></button>
+          <button class="chip" data-size="1080,1350">পোর্ট্রেট ৪:৫<br><small>১০৮০×১৩৫০</small></button>
+          <button class="chip" data-size="1200,675">ল্যান্ডস্কেপ<br><small>১২০০×৬৭৫</small></button>
+          <button class="chip" data-size="1080,1920">স্টোরি<br><small>১০৮০×১৯২০</small></button>
+        </div>
+        <div class="two" style="margin-top:8px">
+          <label class="f">প্রস্থ<input type="number" id="cw" min="200" max="4000"></label>
+          <label class="f">উচ্চতা<input type="number" id="ch" min="200" max="4000"></label>
+        </div>
+        <button class="btn wide" id="applySize" style="margin-top:8px">সাইজ প্রয়োগ</button>
+      </section>
+
+      <section class="tab" id="tab-layers" hidden>
+        <h3>লেয়ার</h3>
+        <p class="hint">উপরেরটি সামনে থাকে। চোখ = দেখানো/লুকানো, তালা = সরানো বন্ধ।</p>
+        <ul class="layers" id="layerList"></ul>
+      </section>
+
+      <section class="tab" id="tab-brand" hidden>
+        <h3>ব্র্যান্ড ও লাইব্রেরি</h3>
+        <p class="hint">লোগো, ব্যানার ও ফন্ট স্থায়ীভাবে রাখতে <code>js/config.js</code> দেখুন (গাইডে বিস্তারিত)।</p>
+        <h4>ব্র্যান্ড লোগো</h4>
+        <div class="lib" id="brandLogo"></div>
+        <h4>অ্যাড ব্যানার</h4>
+        <div class="lib" id="brandAds"></div>
+        <h4>আপলোড করা ছবি</h4>
+        <div class="lib" id="libGrid"></div>
+        <p class="hint">ছবিতে ক্লিক করলে নির্বাচিত স্লটে বসবে, নাহলে নতুন ছবি হিসেবে যোগ হবে।</p>
+        <h4>নিজের ফন্ট</h4>
+        <button class="btn wide" id="addFont">ফন্ট আপলোড (.ttf .otf .woff2)</button>
+        <p class="hint" id="fontMsg"></p>
+      </section>
+    </aside>
+
+    <!-- ───────────── স্টেজ ───────────── -->
+    <main class="stage-wrap">
+      <div class="stagebar">
+        <span class="help">ছবিতে স্ক্রল = জুম · ড্র্যাগ = সরানো · কোণা টেনে বড়-ছোট · ডাবল-ক্লিক = এডিট</span>
+        <div class="zoom">
+          <button class="ib sm" id="zOut" aria-label="ছোট">−</button>
+          <span id="zVal">100%</span>
+          <button class="ib sm" id="zIn" aria-label="বড়">＋</button>
+          <button class="btn sm" id="zFit">ফিট</button>
+        </div>
+      </div>
+      <div id="stage">
+        <div class="board" id="board">
+          <canvas id="cv"></canvas><canvas id="ov"></canvas>
+          <div class="drop" id="dropHint">ছবি এখানে ছাড়ুন</div>
+        </div>
+      </div>
+      <div class="statusbar" id="status"></div>
+    </main>
+
+    <!-- ───────────── ইন্সপেক্টর ───────────── -->
+    <aside class="insp" id="insp">
+      <div id="inspEmpty" class="empty">
+        <div class="empty-art" aria-hidden="true"><i></i><i></i><i></i></div>
+        <b>কিছু নির্বাচন করুন</b>
+        <p>ক্যানভাসে লেখা, ছবি বা শেপে ক্লিক করুন। ফাঁকা ছবির স্লটে ডাবল-ক্লিক করলে ছবি বাছাইয়ের উইন্ডো খুলবে।</p>
+      </div>
+
+      <div id="inspBody" hidden>
+        <div class="insp-head"><b id="inspTitle">—</b><span class="tag" id="inspType"></span></div>
+
+        <!-- লেখা -->
+        <section class="grp" id="sec-text" hidden>
+          <h4>লেখা</h4>
+          <textarea id="tText" data-prop="text" rows="3" spellcheck="false"></textarea>
+          <div class="row">
+            <button class="chip" id="btnHl" title="সিলেক্ট করা অংশ হাইলাইট রঙে">{ } হাইলাইট</button>
+            <small class="hint">{ } এর ভেতরের লেখা হাইলাইট রঙে</small>
+          </div>
+          <label class="f">ফন্ট<select id="tFont" class="sel wide" data-prop="font"></select></label>
+          <div class="two">
+            <label class="f">ওজন<select class="sel wide" data-prop="weight" data-num="1"><option value="400">নরমাল</option><option value="500">মিডিয়াম</option><option value="600">সেমিবোল্ড</option><option value="700">বোল্ড</option><option value="800">এক্সট্রাবোল্ড</option></select></label>
+            <label class="f">লাইন গ্যাপ<input type="number" step="0.05" min="0.8" max="2.5" data-prop="lh"></label>
+          </div>
+          <label class="f">সাইজ <input type="range" min="10" max="240" data-prop="size"><input type="number" min="8" max="600" data-prop="size" class="mini"></label>
+          <div class="two">
+            <label class="f">রং<input type="color" data-prop="color"></label>
+            <label class="f">হাইলাইট রং<input type="color" data-prop="accent"></label>
+          </div>
+          <div class="row">
+            <div class="seg" data-prop="align"><button data-v="left">বামে</button><button data-v="center">মাঝে</button><button data-v="right">ডানে</button></div>
+            <button class="chip tg" data-prop="italic" data-kind="toggle"><i>I</i></button>
+          </div>
+          <label class="ck"><input type="checkbox" data-prop="autoFit"> বক্সে আটকাতে সাইজ নিজে ছোট হবে</label>
+          <div class="seg wide" data-prop="valign"><button data-v="top">উপরে</button><button data-v="middle">মাঝে</button><button data-v="bottom">নিচে</button></div>
+          <label class="ck"><input type="checkbox" data-prop="shadow"> ছায়া</label>
+          <div class="row"><label class="ck"><input type="checkbox" id="bgOn"> লেখার পেছনে রং</label><input type="color" data-prop="bg" class="swatch"></div>
+        </section>
+
+        <!-- ছবি -->
+        <section class="grp" id="sec-image" hidden>
+          <h4>ছবি</h4>
+          <div class="thumb" id="imgThumb"></div>
+          <div class="row"><button class="btn" id="imgReplace">ছবি বাছুন</button><button class="btn ghost" id="imgClear">মুছুন</button></div>
+          <div class="seg wide" data-prop="fit"><button data-v="cover">কভার</button><button data-v="contain">কনটেইন</button><button data-v="fill">ফিল</button></div>
+          <label class="f">জুম <input type="range" min="20" max="400" data-prop="zoom" data-scale="100"><input type="number" min="20" max="800" data-prop="zoom" data-scale="100" class="mini"></label>
+          <label class="f">অবস্থান X <input type="range" min="-100" max="100" data-prop="ox" data-scale="100"><input type="number" data-prop="ox" data-scale="100" class="mini"></label>
+          <label class="f">অবস্থান Y <input type="range" min="-100" max="100" data-prop="oy" data-scale="100"><input type="number" data-prop="oy" data-scale="100" class="mini"></label>
+          <div class="seg wide" data-prop="pan" data-bool="1"><button data-v="1">ড্র্যাগ = ছবি সরান</button><button data-v="0">ড্র্যাগ = ফ্রেম সরান</button></div>
+          <div class="two">
+            <label class="f">আকৃতি<select class="sel wide" data-prop="shape"><option value="rect">আয়তক্ষেত্র</option><option value="rounded">গোল-কোণা</option><option value="circle">বৃত্ত</option><option value="poly">কাস্টম (টেমপ্লেট)</option></select></label>
+            <label class="f">কোণা<input type="range" min="0" max="300" data-prop="radius"></label>
+          </div>
+          <div class="row"><button class="chip tg" data-prop="flipX" data-kind="toggle">উল্টান ⇋</button><label class="f inl">ফাঁকা অংশের রং<input type="color" data-prop="bg" class="swatch"></label></div>
+        </section>
+
+        <!-- শেপ -->
+        <section class="grp" id="sec-shape" hidden>
+          <h4>শেপ</h4>
+          <label class="f" id="fillSolid">রং<input type="color" data-prop="fill"></label>
+          <div id="fillGrad" hidden>
+            <div class="two"><label class="f">গ্রেডিয়েন্ট ১<input type="color" id="g1"></label><label class="f">গ্রেডিয়েন্ট ২<input type="color" id="g2"></label></div>
+            <label class="f">কোণ<input type="range" min="0" max="360" id="gAngle"></label>
+          </div>
+          <label class="f" id="dotColor" hidden>ডটের রং<input type="color" data-prop="color"></label>
+          <label class="f" id="radRow">কোণা<input type="range" min="0" max="300" data-prop="radius"></label>
+        </section>
+
+        <!-- সাধারণ -->
+        <section class="grp" id="sec-common" hidden>
+          <h4>অবস্থান ও আকার</h4>
+          <div class="four">
+            <label class="f">X<input type="number" data-prop="x" data-round="1"></label>
+            <label class="f">Y<input type="number" data-prop="y" data-round="1"></label>
+            <label class="f">প্রস্থ<input type="number" data-prop="w" data-round="1"></label>
+            <label class="f">উচ্চতা<input type="number" data-prop="h" data-round="1"></label>
+          </div>
+          <label class="f">ঘোরানো <input type="range" min="-180" max="180" data-prop="rot"><input type="number" data-prop="rot" class="mini"></label>
+          <label class="f">স্বচ্ছতা <input type="range" min="0" max="100" data-prop="opacity" data-scale="100"><input type="number" min="0" max="100" data-prop="opacity" data-scale="100" class="mini"></label>
+          <div class="al">
+            <button data-align="l" title="বামে">⇤</button><button data-align="c" title="মাঝে (আড়াআড়ি)">↔</button><button data-align="r" title="ডানে">⇥</button>
+            <button data-align="t" title="উপরে">⤒</button><button data-align="m" title="মাঝে (উল্লম্ব)">↕</button><button data-align="b" title="নিচে">⤓</button>
+          </div>
+          <div class="row wrap">
+            <button class="chip" id="opDup">ডুপ্লিকেট</button>
+            <button class="chip" id="opFront">সামনে আনুন</button>
+            <button class="chip" id="opBack">পেছনে দিন</button>
+            <button class="chip" id="opLock">তালা</button>
+            <button class="chip" id="opHide">লুকান</button>
+            <button class="chip danger" id="opDel">মুছুন</button>
+          </div>
+        </section>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<input type="file" id="fileImgs" accept="image/*" multiple hidden>
+<input type="file" id="fileOne" accept="image/*" hidden>
+<input type="file" id="fileFont" accept=".ttf,.otf,.woff,.woff2" hidden>
+<input type="file" id="fileProject" accept=".json,application/json" hidden>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
